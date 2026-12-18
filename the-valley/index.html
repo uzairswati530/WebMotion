@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Valley — Mountain Kitchen &amp; Lounge · Abbottabad, Pakistan</title>
+  <meta name="description" content="The Valley in Abbottabad, Pakistan: a rotating dinner table, build-your-own pre-order, 3D scroll-driven menu book, cocktail reel, and one-screen table booking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@100..125,600..900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-dot">V</span>
+        <span class="brand-word">THE VALLEY</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
+        <a href="#builder">Build Table</a>
+        <a href="#kitchen">Kitchen</a>
+        <a href="#drinks">Drinks</a>
+        <a href="#menu-book">Menu Book</a>
+        <a href="#nights">Nights</a>
+        <a href="#booking" class="nav-book-btn">Book a Table</a>
+      </nav>
+
+      <div class="nav-right">
+        <span class="status-pill" id="openStatusPill" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="openStatusText">Checking hours…</span>
+        </span>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO: ROTATING TABLE -->
+    <section class="hero" id="hero" aria-label="Hero rotating dinner table">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <p class="hero-kicker">Abbottabad, Pakistan · Mountain Kitchen &amp; Lounge</p>
+          <div class="hero-dish-meta" id="heroDishMeta">
+            <span class="hero-native" id="heroNative">سردی کے موموز</span>
+            <h1 class="hero-dish-name" id="heroDishName">TRUFFLE STEAM MOMOS</h1>
+            <p class="hero-dish-desc" id="heroDishDesc">
+              Six hand-pleated dumplings steamed in cedar baskets with rich broth, charred chilli oil, and mountain herbs.
+            </p>
+            <div class="hero-dish-price-row">
+              <span class="hero-price" id="heroPrice">Rs. 1,150</span>
+              <span class="hero-diet" id="heroDiet">Signature</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-crimson" id="viewDishBtn">View the dish</button>
+            <a href="#builder" class="btn btn-outline">Set your table</a>
+          </div>
+
+          <div class="hero-controls">
+            <button type="button" class="circle-btn" id="prevDishBtn" aria-label="Previous dish">←</button>
+            <span class="hero-counter" id="heroCounter">01 / 08</span>
+            <button type="button" class="circle-btn" id="nextDishBtn" aria-label="Next dish">→</button>
+            <span class="drag-hint">Drag the table to spin</span>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="table-stage" id="tableStage" aria-label="Drag to rotate signature dishes">
+            <div class="table-rim"></div>
+            <div class="table-linen" id="rotatingTable">
+              <!-- 8 signature dishes injected by app.js -->
+            </div>
+            <div class="table-center-badge">
+              <span>THE</span>
+              <strong>VALLEY</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SET YOUR OWN TABLE -->
+    <section class="builder-section" id="builder">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow crimson">Interactive Pre-Order</p>
+          <h2 class="heading-wide">SET YOUR OWN TABLE</h2>
+          <p class="subcopy">Tap <strong>+</strong> to drop dishes onto your table. Carry your pre-order straight into your booking.</p>
+        </div>
+
+        <div class="builder-grid">
+          <!-- Left: Interactive round table visual -->
+          <div class="builder-table-col">
+            <div class="builder-table" id="builderTable">
+              <div class="builder-table-empty" id="builderEmpty">
+                <span>Tap <strong>+</strong> on any dish<br />to start building</span>
+              </div>
+              <div class="builder-plates" id="builderPlates"></div>
+            </div>
+
+            <!-- Sticky "Your table" ticket -->
+            <div class="table-ticket" id="tableTicket">
+              <div class="ticket-head">
+                <span class="ticket-title">YOUR TABLE</span>
+                <span class="ticket-count" id="ticketCount">0 items</span>
+              </div>
+              <div class="ticket-items" id="ticketItems">
+                <p class="ticket-placeholder">No dishes added yet.</p>
+              </div>
+              <div class="ticket-foot">
+                <div class="ticket-total-row">
+                  <span>Estimated Total</span>
+                  <strong id="ticketTotal">Rs. 0</strong>
+                </div>
+                <button type="button" class="btn btn-crimson btn-full" id="orderWithBookingBtn">
+                  Order with my booking →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Category tabs & dish list -->
+          <div class="builder-list-col">
+            <div class="builder-tabs" id="builderTabs" role="tablist"></div>
+            <div class="builder-dishes" id="builderDishes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THE KITCHEN -->
+    <section class="kitchen-section" id="kitchen">
+      <div class="kitchen-banner">
+        <div class="kitchen-bg" style="background-image: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1800&q=80');"></div>
+        <div class="kitchen-overlay"></div>
+        <div class="container kitchen-banner-content">
+          <p class="eyebrow yellow">From Our Hearth · Abbottabad</p>
+          <h2 class="heading-wide light">CLEAN FLAVOURS,<br />FIERCE FIRE,<br />HONEST INGREDIENTS.</h2>
+          <a href="#menu-book" class="btn btn-yellow">See the menu</a>
+        </div>
+      </div>
+
+      <div class="container combos-wrap">
+        <div class="section-head compact">
+          <p class="eyebrow crimson">Curated Feasts</p>
+          <h3 class="heading-wide sm">POPULAR COMBOS</h3>
+        </div>
+        <div class="combos-grid" id="combosGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. DINING AT THE VALLEY (Expanding Strips) -->
+    <section class="strips-section" id="dining">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow crimson">Inside the Restaurant</p>
+          <h2 class="heading-wide">DINING AT THE VALLEY</h2>
+        </div>
+        <div class="dining-strips" id="diningStrips"></div>
+      </div>
+    </section>
+
+    <!-- 5. COCKTAIL / DRINK REEL (Pinned Horizontal Scroll) -->
+    <section class="reel-section" id="drinks">
+      <div class="reel-sticky" id="reelSticky">
+        <div class="container reel-header">
+          <p class="eyebrow yellow">Crafted Mocktails, Spritzes &amp; Teas</p>
+          <h2 class="reel-headline">
+            <span class="typing-word" id="typingWord">WILDLY</span>
+            <span class="typing-cursor">|</span>
+            <span class="reel-static">DELICIOUS.</span>
+          </h2>
+        </div>
+
+        <div class="reel-track-wrap">
+          <div class="reel-track" id="reelTrack"></div>
+        </div>
+
+        <!-- Animated SVG Jelly Ribbon -->
+        <div class="jelly-ribbon" aria-hidden="true">
+          <svg viewBox="0 0 1440 72" preserveAspectRatio="none" id="jellySvg">
+            <path id="jellyPath" d="M 0,36 Q 360,8 720,36 T 1440,36" fill="none" stroke="none" />
+            <text fill="#F2B705" font-family="Anton, sans-serif" font-size="20" letter-spacing="3">
+              <textPath href="#jellyPath" startOffset="0%" id="jellyTextPath">
+                PINE SMOKE SPRITZ • ABBOTTABAD MIST • CRIMSON LYCHEE • SPICED PEACH MULE • SAFFRON KAHWA TONIC • CHAUNSA VELVET • MIDNIGHT ESPRESSO • VALLEY BERRY SMASH •
+              </textPath>
+            </text>
+          </svg>
+        </div>
+
+        <div class="container reel-footer">
+          <div class="reel-progress-bar">
+            <div class="reel-progress-fill" id="reelProgressFill"></div>
+          </div>
+          <span class="reel-progress-label" id="reelProgressLabel">01 / 08</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. OFFERS SLIDER -->
+    <section class="offers-section" id="offers">
+      <div class="container">
+        <div class="offer-card" id="offerCard">
+          <div class="offer-copy">
+            <span class="offer-badge" id="offerBadge">Save 30%</span>
+            <h2 class="heading-condensed" id="offerTitle">Weekend Steam &amp; Dim Sum Brunch</h2>
+            <p class="offer-sub" id="offerSub">Saturday &amp; Sunday · 12:00 PM – 4:00 PM</p>
+            <p class="offer-desc" id="offerDesc"></p>
+            <a href="#booking" class="btn btn-crimson" id="offerCta">Reserve Brunch</a>
+          </div>
+          <div class="offer-media">
+            <img id="offerImg" src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=900&q=80" alt="Special offer" loading="lazy" />
+          </div>
+          <button type="button" class="offer-arrow prev" id="offerPrev" aria-label="Previous offer">←</button>
+          <button type="button" class="offer-arrow next" id="offerNext" aria-label="Next offer">→</button>
+          <div class="offer-dots" id="offerDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. THE MENU BOOK (Scroll-Driven 3D Flip Book) -->
+    <section class="book-section" id="menu-book">
+      <div class="book-sticky">
+        <div class="container book-header">
+          <p class="eyebrow crimson">Open the Book</p>
+          <h2 class="heading-wide">THE MENU</h2>
+          <p class="subcopy">Scroll gently to turn the pages, or jump to a chapter below.</p>
+        </div>
+
+        <div class="book-stage">
+          <div class="book-wrapper" id="bookWrapper">
+            <!-- 3D Leaves generated by app.js -->
+          </div>
+        </div>
+
+        <div class="container book-chips" id="bookChips"></div>
+      </div>
+    </section>
+
+    <!-- 8. FIRE & STEAM (Drag Wipe Slider) -->
+    <section class="wipe-section" id="fire-steam">
+      <div class="marquee-bg" aria-hidden="true">
+        <div class="marquee-track">
+          FIRE &amp; STEAM · WOK HEI · ABBOTTABAD · MOMOS &amp; ROAST · FIRE &amp; STEAM · WOK HEI · ABBOTTABAD · MOMOS &amp; ROAST ·
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="wipe-frame" id="wipeFrame">
+          <!-- Bottom Layer: Steam -->
+          <div class="wipe-layer wipe-steam" style="background-image: url('https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=1500&q=80');">
+            <span class="wipe-label right"><strong>03 STEAM</strong><small>Bamboo, slow &amp; soft</small></span>
+          </div>
+
+          <!-- Top Clipped Layer: Fire -->
+          <div class="wipe-layer wipe-fire" id="wipeFire" style="background-image: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1500&q=80');">
+            <span class="wipe-label left"><strong>02 FIRE</strong><small>Wok hei at 400°C</small></span>
+          </div>
+
+          <div class="wipe-divider" id="wipeDivider">
+            <button type="button" class="wipe-handle" id="wipeHandle" aria-label="Drag to compare Fire and Steam">↔</button>
+          </div>
+        </div>
+
+        <div class="wipe-cta-row">
+          <a href="#booking" class="btn btn-crimson">Book a reservation</a>
+          <a href="#builder" class="btn btn-outline">Build your pre-order</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. EVERY NIGHT HAS A MOOD (Auto-scrolling Tilted Cards) -->
+    <section class="nights-section" id="nights">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow yellow">At The Valley This Week</p>
+          <h2 class="heading-wide light">EVERY NIGHT HAS A MOOD.</h2>
+        </div>
+      </div>
+
+      <div class="nights-viewport" id="nightsViewport">
+        <div class="nights-track" id="nightsTrack"></div>
+      </div>
+    </section>
+
+    <!-- 10. BOOKING CARD -->
+    <section class="booking-section" id="booking">
+      <div class="container">
+        <div class="booking-card">
+          <!-- Left / Top photo cover -->
+          <div class="booking-visual" id="bookingVisual">
+            <div class="booking-visual-bg" id="bookingVisualBg" style="background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80');"></div>
+            <div class="booking-visual-overlay"></div>
+            <div class="booking-visual-content">
+              <p class="eyebrow yellow">Reservations · Abbottabad</p>
+              <h2 class="heading-wide light">BOOK A<br />TABLE.</h2>
+
+              <div class="live-ticket" id="liveTicket">
+                <div class="live-ticket-head">
+                  <span>LIVE TICKET</span>
+                  <span class="ticket-stamp" id="ticketStamp">DRAFT</span>
+                </div>
+                <dl class="live-ticket-grid">
+                  <div><dt>Date</dt><dd id="ltDate">—</dd></div>
+                  <div><dt>Time</dt><dd id="ltTime">7:00 PM</dd></div>
+                  <div><dt>Guests</dt><dd id="ltGuests">2</dd></div>
+                  <div><dt>Zone</dt><dd id="ltZone">Pine Terrace</dd></div>
+                </dl>
+                <div class="live-preorder" id="livePreorder" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Booking Form -->
+          <form class="booking-form" id="bookingForm" novalidate>
+            <div class="bf-group">
+              <label>Choose Date</label>
+              <div class="chip-row" id="dateChips"></div>
+            </div>
+
+            <div class="bf-group">
+              <label>Choose Time</label>
+              <div class="chip-row" id="timeChips"></div>
+            </div>
+
+            <div class="bf-group">
+              <label>Seat Zone</label>
+              <div class="zone-grid" id="zoneChips"></div>
+            </div>
+
+            <div class="bf-row">
+              <div class="bf-group">
+                <label>Guests</label>
+                <div class="stepper">
+                  <button type="button" id="guestMinus" aria-label="Decrease guests">−</button>
+                  <strong id="guestCount">2</strong>
+                  <button type="button" id="guestPlus" aria-label="Increase guests">+</button>
+                </div>
+              </div>
+              <div class="bf-group">
+                <label for="bookPhone">Phone Number</label>
+                <input type="tel" id="bookPhone" placeholder="0300 1234567" required />
+              </div>
+            </div>
+
+            <div class="bf-group">
+              <label for="bookName">Your Name</label>
+              <input type="text" id="bookName" placeholder="Full name" required />
+            </div>
+
+            <p class="bf-error" id="bookingError" role="alert"></p>
+
+            <button type="submit" class="btn btn-crimson btn-full" id="bookingSubmitBtn">Request my table</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#hero" class="nav-brand">
+          <span class="brand-dot">V</span>
+          <span class="brand-word">THE VALLEY</span>
+        </a>
+        <p class="footer-loc">Supply Bazaar Road, Abbottabad, Pakistan</p>
+        <p class="footer-contact">+92 311 555 0194 · reservations@thevalleyabbottabad.pk</p>
+      </div>
+      <div class="footer-meta">
+        <p>Open Wed–Mon · Closed Tuesdays</p>
+        <p>&copy; <span id="footerYear"></span> The Valley Abbottabad. Part of WebMotion.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dish Detail Modal with Flying Ingredients -->
+  <div class="dish-modal" id="dishModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalDishName">
+    <div class="dish-modal-backdrop" id="dishModalBackdrop"></div>
+    <div class="dish-modal-content">
+      <button type="button" class="dish-modal-close" id="dishModalClose" aria-label="Close dish details">&times;</button>
+      <div class="dish-modal-stage" id="dishModalStage">
+        <div class="prop-burst" id="propBurst" aria-hidden="true"></div>
+        <img id="modalDishImg" src="" alt="" />
+      </div>
+      <div class="dish-modal-info">
+        <span class="hero-native" id="modalDishNative"></span>
+        <h3 class="heading-condensed" id="modalDishName"></h3>
+        <p id="modalDishDesc"></p>
+        <div class="modal-dish-bottom">
+          <strong id="modalDishPrice"></strong>
+          <button type="button" class="btn btn-crimson" id="modalAddBtn">Add to my table</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
