@@ -8,6 +8,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const CURR = DATA.brand.currency;
   const fmtPrice = (n) => `${CURR} ${Number(n).toLocaleString("en-PK")}`;
 
+  /* ---------- 00. Opening Splash Preloader ---------- */
+  const splash = document.getElementById("splash");
+  if (splash) {
+    setTimeout(() => splash.classList.add("done"), 1300);
+  }
+
   /* ---------- 0. Nav, Year & Live Open Status ---------- */
   const siteNav = document.getElementById("siteNav");
   const navToggle = document.getElementById("navToggle");
@@ -16,7 +22,13 @@ document.addEventListener("DOMContentLoaded", () => {
   if (footerYear) footerYear.textContent = new Date().getFullYear();
 
   window.addEventListener("scroll", () => {
-    siteNav.classList.toggle("scrolled", window.scrollY > 40);
+    const y = window.scrollY;
+    siteNav.classList.toggle("scrolled", y > 40);
+    const stage = document.getElementById("tableStage");
+    if (stage && y < window.innerHeight * 1.1) {
+      const p = Math.min(1, y / window.innerHeight);
+      stage.style.transform = `translate3d(${p * 42}px, ${p * 24}px, 0) scale(${1 + p * 0.14})`;
+    }
   }, { passive: true });
 
   navToggle?.addEventListener("click", () => {

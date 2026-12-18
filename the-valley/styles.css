@@ -173,6 +173,91 @@ a {
 }
 
 /* =========================================================
+   Opening Splash Preloader
+   ========================================================= */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at center, #3b080d 0%, #140305 70%, #090102 100%);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  transition: opacity 0.65s var(--ease), visibility 0.65s ease;
+}
+.splash.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 183, 5, 0.35), rgba(140, 22, 34, 0.15) 55%, transparent 72%);
+  filter: blur(22px);
+  animation: splashPulse 1.6s ease-in-out infinite alternate;
+}
+@keyframes splashPulse {
+  from { transform: scale(0.85); opacity: 0.7; }
+  to { transform: scale(1.2); opacity: 1; }
+}
+.splash-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.splash-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--yellow);
+}
+.splash-title {
+  font-family: var(--font-wide);
+  font-variation-settings: "wdth" 125;
+  font-weight: 900;
+  font-size: clamp(2.8rem, 8vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+}
+.splash-title span {
+  color: var(--yellow);
+}
+.splash-sub {
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 4px;
+}
+.splash-bar {
+  width: 180px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 18px;
+}
+.splash-bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--yellow);
+  transform-origin: left;
+  animation: splashLoad 1.2s var(--ease) forwards;
+}
+@keyframes splashLoad {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* =========================================================
    Navigation
    ========================================================= */
 .site-nav {
