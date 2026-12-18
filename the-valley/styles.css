@@ -182,12 +182,13 @@ a {
   right: 0;
   z-index: 120;
   padding: 14px 20px;
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+  color: var(--white);
+  transition: background 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
 }
 .site-nav.scrolled {
-  background: rgba(246, 239, 226, 0.94);
+  background: rgba(99, 13, 22, 0.94);
   backdrop-filter: blur(12px);
-  box-shadow: 0 2px 18px rgba(26, 21, 20, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
 }
 
 .nav-inner {
@@ -254,8 +255,9 @@ a {
   gap: 7px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: var(--white);
-  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--white);
   font-size: 0.72rem;
   font-weight: 700;
   white-space: nowrap;
@@ -294,16 +296,16 @@ a {
 .nav-toggle.open span:last-child { top: 16.5px; transform: rotate(-45deg); }
 
 /* =========================================================
-   1. HERO — ROTATING TABLE
+   1. HERO — ROTATING TABLE (Deep Crimson Stage)
    ========================================================= */
 .hero {
   min-height: 100vh;
-  padding: 110px 24px 60px;
+  padding: 108px 24px 56px;
   display: flex;
   align-items: center;
+  color: var(--white);
   background:
-    radial-gradient(circle at 75% 50%, rgba(242, 183, 5, 0.14), transparent 55%),
-    var(--cream);
+    radial-gradient(circle at 68% 50%, #9f1826 0%, #6b0c16 52%, #3d050b 100%);
   overflow: hidden;
 }
 
@@ -322,7 +324,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--crimson);
+  color: var(--yellow);
   margin-bottom: 14px;
 }
 
@@ -330,7 +332,7 @@ a {
   display: inline-block;
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--crimson);
+  color: var(--yellow);
   margin-bottom: 4px;
 }
 
@@ -347,13 +349,13 @@ a {
   font-size: clamp(3rem, 6.2vw, 5.2rem);
   line-height: 0.96;
   letter-spacing: 0.01em;
-  color: var(--ink);
+  color: var(--white);
   text-transform: uppercase;
   margin-bottom: 16px;
 }
 
 .hero-dish-desc {
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.82);
   max-width: 460px;
   font-size: 1rem;
   margin-bottom: 18px;
@@ -369,16 +371,32 @@ a {
   font-family: var(--font-wide);
   font-weight: 900;
   font-size: 1.5rem;
-  color: var(--crimson);
+  color: var(--yellow);
 }
 .hero-diet {
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--yellow);
+  color: var(--ink);
   font-size: 0.7rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+}
+
+.hero .btn-outline {
+  border-color: rgba(255, 255, 255, 0.7);
+  color: var(--white);
+}
+.hero .btn-outline:hover {
+  background: var(--white);
+  color: var(--crimson);
+}
+.hero .drag-hint {
+  color: rgba(255, 255, 255, 0.72);
+}
+.hero .hero-counter {
+  color: var(--yellow);
 }
 
 .hero-actions {
@@ -593,8 +611,9 @@ a {
 }
 
 .table-ticket {
-  background: var(--cream);
-  border: 2px solid var(--ink);
+  background: var(--crimson);
+  color: var(--white);
+  border: 2px solid var(--crimson-dark);
   border-radius: var(--radius-md);
   padding: 20px;
 }
@@ -603,17 +622,18 @@ a {
   justify-content: space-between;
   align-items: center;
   padding-bottom: 12px;
-  border-bottom: 1.5px dashed var(--line);
+  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.28);
 }
 .ticket-title {
   font-family: var(--font-condensed);
   font-size: 1.3rem;
   letter-spacing: 0.05em;
+  color: var(--yellow);
 }
 .ticket-count {
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--crimson);
+  color: var(--white);
 }
 .ticket-items {
   max-height: 200px;
@@ -624,7 +644,7 @@ a {
 }
 .ticket-placeholder {
   font-size: 0.85rem;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.72);
 }
 .ticket-line {
   display: flex;
@@ -642,15 +662,16 @@ a {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 1px solid var(--ink);
-  background: var(--white);
+  border: 1px solid var(--white);
+  background: transparent;
+  color: var(--white);
   font-weight: 700;
   cursor: pointer;
   line-height: 1;
 }
 .ticket-foot {
   padding-top: 12px;
-  border-top: 1.5px dashed var(--line);
+  border-top: 1.5px dashed rgba(255, 255, 255, 0.28);
   display: grid;
   gap: 12px;
 }
@@ -662,7 +683,14 @@ a {
 .ticket-total-row strong {
   font-family: var(--font-wide);
   font-weight: 900;
-  color: var(--crimson);
+  color: var(--yellow);
+}
+.table-ticket .btn-crimson {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.table-ticket .btn-crimson:hover {
+  background: var(--yellow-soft);
 }
 
 .builder-tabs {
@@ -929,13 +957,13 @@ a {
 }
 
 /* =========================================================
-   5. COCKTAIL / DRINK REEL (Pinned Horizontal)
+   5. COCKTAIL / DRINK REEL (Light Stage + Crimson Cards)
    ========================================================= */
 .reel-section {
   position: relative;
   height: 300vh;
-  background: var(--ink);
-  color: var(--white);
+  background: var(--white);
+  color: var(--ink);
 }
 .reel-sticky {
   position: sticky;
@@ -954,9 +982,10 @@ a {
   font-size: clamp(2rem, 5vw, 4.2rem);
   line-height: 1;
   text-transform: uppercase;
+  color: var(--ink);
 }
-.typing-word { color: var(--yellow); }
-.typing-cursor { color: var(--yellow); animation: blink 0.9s steps(2) infinite; }
+.typing-word { color: var(--crimson); }
+.typing-cursor { color: var(--crimson); animation: blink 0.9s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
 .reel-track-wrap {
@@ -971,10 +1000,12 @@ a {
 }
 .drink-card {
   flex: 0 0 280px;
-  background: #241e1d;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--crimson);
+  color: var(--white);
+  border: 2px solid var(--crimson-dark);
   border-radius: var(--radius-md);
   overflow: hidden;
+  box-shadow: 0 14px 32px rgba(140, 22, 34, 0.22);
   transition: transform 0.18s linear;
 }
 .drink-card-img {
@@ -1896,7 +1927,8 @@ a {
   .nav-menu {
     position: fixed;
     inset: 0;
-    background: var(--cream);
+    background: var(--crimson);
+    color: var(--white);
     flex-direction: column;
     justify-content: center;
     gap: 24px;
