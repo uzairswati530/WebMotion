@@ -113,12 +113,26 @@ document.addEventListener("DOMContentLoaded", () => {
     applyTableRotation(tableRotation);
 
     const d = sigDishes[currentDish];
-    heroNative.textContent = d.native;
-    heroDishName.textContent = d.name;
-    heroDishDesc.textContent = d.desc;
-    heroPrice.textContent = fmtPrice(d.price);
-    heroDiet.textContent = d.veg ? "Vegetarian" : "Signature";
-    heroCounter.textContent = `0${currentDish + 1} / 0${n}`;
+    const meta = document.getElementById("heroDishMeta");
+    if (meta) {
+      meta.classList.add("switching");
+      setTimeout(() => {
+        heroNative.textContent = d.native;
+        heroDishName.textContent = d.name;
+        heroDishDesc.textContent = d.desc;
+        heroPrice.textContent = fmtPrice(d.price);
+        heroDiet.textContent = d.veg ? "Vegetarian" : "Signature";
+        heroCounter.textContent = `0${currentDish + 1} / 0${n}`;
+        meta.classList.remove("switching");
+      }, 140);
+    } else {
+      heroNative.textContent = d.native;
+      heroDishName.textContent = d.name;
+      heroDishDesc.textContent = d.desc;
+      heroPrice.textContent = fmtPrice(d.price);
+      heroDiet.textContent = d.veg ? "Vegetarian" : "Signature";
+      heroCounter.textContent = `0${currentDish + 1} / 0${n}`;
+    }
 
     orbitEls().forEach((el, i) => el.classList.toggle("active", i === currentDish));
   }
@@ -126,8 +140,9 @@ document.addEventListener("DOMContentLoaded", () => {
   prevDishBtn?.addEventListener("click", () => goToDish(currentDish - 1));
   nextDishBtn?.addEventListener("click", () => goToDish(currentDish + 1));
 
-  // Drag to spin table
+  // Drag to spin table (only capture after small movement so clicks on plates still work)
   let dragging = false;
+  let moved = false;
   let dragStartAngle = 0;
   let dragBaseRot = 0;
 
@@ -140,15 +155,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   tableStage?.addEventListener("pointerdown", (e) => {
     dragging = true;
+    moved = false;
     dragStartAngle = pointerAngle(e);
     dragBaseRot = tableRotation;
-    tableEl.classList.add("dragging");
-    tableStage.setPointerCapture(e.pointerId);
   });
 
   tableStage?.addEventListener("pointermove", (e) => {
     if (!dragging) return;
     const delta = pointerAngle(e) - dragStartAngle;
+    if (!moved && Math.abs(delta) > 3) {
+      moved = true;
+      tableEl.classList.add("dragging");
+      tableStage.setPointerCapture(e.pointerId);
+    }
+    if (!moved) return;
     tableRotation = dragBaseRot + delta;
     applyTableRotation(tableRotation);
   });
@@ -156,12 +176,27 @@ document.addEventListener("DOMContentLoaded", () => {
   const endDrag = () => {
     if (!dragging) return;
     dragging = false;
-    tableEl.classList.remove("dragging");
-    const nearest = Math.round(-tableRotation / stepAngle);
-    goToDish(nearest);
+    if (moved) {
+      tableEl.classList.remove("dragging");
+      const nearest = Math.round(-tableRotation / stepAngle);
+      goToDish(nearest);
+    }
   };
   tableStage?.addEventListener("pointerup", endDrag);
   tableStage?.addEventListener("pointercancel", endDrag);
+
+  // Subtle initial spin + auto-rotate until user interacts
+  let heroInteracted = false;
+  const stopAutoSpin = () => { heroInteracted = true; };
+  tableStage?.addEventListener("pointerdown", stopAutoSpin, { once: true });
+  prevDishBtn?.addEventListener("click", stopAutoSpin, { once: true });
+  nextDishBtn?.addEventListener("click", stopAutoSpin, { once: true });
+  applyTableRotation(0);
+  setInterval(() => {
+    if (!heroInteracted && !dragging && dishModal.hidden) {
+      goToDish(currentDish + 1);
+    }
+  }, 4500);
 
   /* ---------- Dish Modal with Flying Ingredients ---------- */
   const dishModal = document.getElementById("dishModal");

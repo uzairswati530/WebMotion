@@ -42,7 +42,7 @@ body {
   background: var(--cream);
   color: var(--ink);
   line-height: 1.55;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -332,6 +332,14 @@ a {
   font-weight: 700;
   color: var(--crimson);
   margin-bottom: 4px;
+}
+
+.hero-dish-meta {
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+}
+.hero-dish-meta.switching {
+  opacity: 0;
+  transform: translateY(10px);
 }
 
 .hero-dish-name {
