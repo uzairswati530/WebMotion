@@ -160,6 +160,7 @@ a {
   border-radius: 50%;
   border: 2px solid var(--ink);
   background: var(--white);
+  color: var(--ink);
   font-size: 1.1rem;
   font-weight: 700;
   cursor: pointer;
