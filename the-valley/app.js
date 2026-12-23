@@ -7,6 +7,115 @@ document.addEventListener("DOMContentLoaded", () => {
   const DATA = window.VALLEY_DATA;
   const CURR = DATA.brand.currency;
   const fmtPrice = (n) => `${CURR} ${Number(n).toLocaleString("en-PK")}`;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 00a. Lenis Smooth Inertial Scrolling ---------- */
+  let lenis = null;
+  if (typeof window.Lenis === "function" && !prefersReducedMotion) {
+    lenis = new window.Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.4
+    });
+    const rafLenis = (time) => {
+      lenis.raf(time);
+      requestAnimationFrame(rafLenis);
+    };
+    requestAnimationFrame(rafLenis);
+  }
+
+  /* ---------- 00b. Scroll Progress Rail ---------- */
+  const scrollRailFill = document.getElementById("scrollRailFill");
+  const updateScrollRail = () => {
+    if (!scrollRailFill) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
+    scrollRailFill.style.width = `${pct}%`;
+  };
+  window.addEventListener("scroll", updateScrollRail, { passive: true });
+  updateScrollRail();
+
+  /* ---------- 00c. Custom Magnetic Cursor (Desktop) ---------- */
+  const cursor = document.getElementById("customCursor");
+  const cursorDot = cursor?.querySelector(".cursor-dot");
+  const cursorRing = cursor?.querySelector(".cursor-ring");
+  const cursorLabel = document.getElementById("cursorLabel");
+  if (cursor && cursorDot && cursorRing && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let mx = -100, my = -100, rx = -100, ry = -100;
+    window.addEventListener("pointermove", (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      cursor.classList.add("active");
+      cursorDot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+    }, { passive: true });
+
+    const loopCursor = () => {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      cursorRing.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      requestAnimationFrame(loopCursor);
+    };
+    requestAnimationFrame(loopCursor);
+
+    const hoverTargets = "a, button, .dish-orbit, .strip-item, .night-card, .combo-card, .zone-chip";
+    document.addEventListener("pointerover", (e) => {
+      const target = e.target;
+      if (target.closest("#tableStage")) {
+        cursor.classList.add("labeled");
+        if (cursorLabel) cursorLabel.textContent = "SPIN";
+      } else if (target.closest("#wipeFrame")) {
+        cursor.classList.add("labeled");
+        if (cursorLabel) cursorLabel.textContent = "DRAG";
+      } else if (target.closest(hoverTargets)) {
+        cursor.classList.remove("labeled");
+        cursor.classList.add("hover");
+      }
+    });
+    document.addEventListener("pointerout", (e) => {
+      const target = e.target;
+      if (target.closest("#tableStage") || target.closest("#wipeFrame")) {
+        cursor.classList.remove("labeled");
+      }
+      if (target.closest(hoverTargets)) {
+        cursor.classList.remove("hover");
+      }
+    });
+  }
+
+  /* ---------- 00d. Magnetic Buttons ---------- */
+  if (!prefersReducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".btn").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - (r.left + r.width / 2)) * 0.16;
+        const y = (e.clientY - (r.top + r.height / 2)) * 0.22;
+        btn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  }
+
+  /* ---------- 00e. Staggered Scroll Reveals ---------- */
+  const revealTargets = document.querySelectorAll(
+    ".section-head, .combo-card, .builder-row, .offer-card, .booking-card, .wipe-frame, .footer-inner"
+  );
+  revealTargets.forEach((el) => el.classList.add("reveal-up"));
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const revObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach((el) => revObs.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add("in-view"));
+  }
 
   /* ---------- 00. Opening Splash Preloader ---------- */
   const splash = document.getElementById("splash");
