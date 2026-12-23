@@ -155,35 +155,28 @@ a {
 }
 
 .circle-btn {
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  border: 1.5px solid #e6c278;
-  background: linear-gradient(145deg, #f5d68a 0%, #c99238 55%, #8f5f18 100%);
-  color: #3d080d;
-  font-size: 1.2rem;
-  font-weight: 900;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
   display: inline-grid;
   place-items: center;
   cursor: pointer;
-  box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.42),
-    inset 0 2px 3px rgba(255, 248, 220, 0.75),
-    inset 0 -3px 5px rgba(90, 50, 8, 0.55);
-  text-shadow: 0 1px 0 rgba(255, 245, 210, 0.65);
-  transition: transform 0.2s var(--ease), box-shadow 0.2s ease, filter 0.2s ease;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .circle-btn:hover {
-  transform: translateY(-2px) scale(1.06);
-  filter: brightness(1.08);
-  box-shadow:
-    0 10px 20px rgba(0, 0, 0, 0.48),
-    inset 0 2px 4px rgba(255, 250, 225, 0.85),
-    inset 0 -3px 5px rgba(90, 50, 8, 0.5);
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--crimson);
+  transform: scale(1.05);
 }
 .circle-btn:active {
-  transform: translateY(1px) scale(0.98);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(70, 40, 6, 0.55);
+  transform: scale(0.96);
 }
 
 /* =========================================================
@@ -901,26 +894,23 @@ a {
   font-size: 0.92rem;
 }
 .add-btn {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  border: 1.5px solid #f7e3a8;
-  background: linear-gradient(145deg, #f8de96 0%, #d49a3a 55%, #8f5f18 100%);
-  color: #3d080d;
-  font-size: 1.35rem;
-  font-weight: 900;
+  border: 1.5px solid var(--crimson);
+  background: transparent;
+  color: var(--crimson);
+  font-size: 1.25rem;
+  font-weight: 600;
   display: grid;
   place-items: center;
   cursor: pointer;
-  box-shadow:
-    0 5px 12px rgba(26, 21, 20, 0.24),
-    inset 0 2px 3px rgba(255, 250, 224, 0.8),
-    inset 0 -2px 4px rgba(90, 50, 8, 0.5);
-  transition: transform 0.2s ease, filter 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .add-btn:hover {
-  transform: translateY(-2px) scale(1.08);
-  filter: brightness(1.06);
+  background: var(--crimson);
+  color: var(--white);
+  transform: scale(1.06);
 }
 
 /* =========================================================
@@ -1271,26 +1261,23 @@ a {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  border: 1.5px solid #e6c278;
-  background: linear-gradient(145deg, #f5d68a 0%, #c99238 55%, #8f5f18 100%);
-  color: #3d080d;
-  font-weight: 900;
-  font-size: 1.15rem;
+  border: 1.5px solid rgba(26, 21, 20, 0.2);
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1rem;
   display: grid;
   place-items: center;
   cursor: pointer;
-  box-shadow:
-    0 6px 16px rgba(26, 21, 20, 0.32),
-    inset 0 2px 3px rgba(255, 248, 220, 0.78),
-    inset 0 -3px 5px rgba(90, 50, 8, 0.55);
-  transition: transform 0.2s ease, filter 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .offer-arrow:hover {
-  transform: translateY(-50%) scale(1.08);
-  filter: brightness(1.08);
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: var(--white);
 }
 .offer-arrow.prev { left: 14px; }
 .offer-arrow.next { right: 14px; }
@@ -1593,22 +1580,18 @@ a {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 54px;
-  height: 54px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: 2px solid #f7e3a8;
-  background: linear-gradient(145deg, #f8de96 0%, #d49a3a 52%, #875512 100%);
-  color: #3d080d;
-  font-weight: 900;
-  font-size: 1.25rem;
+  border: 2px solid var(--white);
+  background: var(--crimson);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.05rem;
   display: grid;
   place-items: center;
   cursor: ew-resize;
-  box-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.45),
-    inset 0 2px 4px rgba(255, 250, 226, 0.85),
-    inset 0 -4px 6px rgba(85, 48, 8, 0.6);
-  text-shadow: 0 1px 0 rgba(255, 245, 210, 0.65);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
 }
 .wipe-cta-row {
   display: flex;
@@ -1695,28 +1678,23 @@ a {
   font-size: 1.35rem;
 }
 .night-arrow {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  border: 1.5px solid #e6c278;
-  background: linear-gradient(145deg, #f5d68a 0%, #c99238 55%, #8f5f18 100%);
-  color: #3d080d;
-  font-weight: 900;
+  border: 1.5px solid rgba(26, 21, 20, 0.25);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
   display: grid;
   place-items: center;
-  font-size: 0.95rem;
-  box-shadow:
-    0 4px 10px rgba(26, 21, 20, 0.25),
-    inset 0 1.5px 2px rgba(255, 248, 220, 0.8),
-    inset 0 -2px 4px rgba(90, 50, 8, 0.5);
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  font-size: 0.9rem;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .night-card.active .night-arrow,
 .night-card:hover .night-arrow {
-  background: linear-gradient(145deg, #a81e2c 0%, #730d18 60%, #46050c 100%);
-  border-color: #f2b705;
-  color: var(--yellow);
-  transform: rotate(15deg) scale(1.08);
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: var(--white);
 }
 .night-details {
   max-height: 0;
