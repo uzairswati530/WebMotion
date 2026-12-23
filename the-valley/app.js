@@ -590,7 +590,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (i === 0) {
         front.classList.add("book-cover-face");
-        front.innerHTML = `<h3>THE VALLEY</h3><p>Abbottabad · Pakistan</p><p>${chapters[0].subtitle}</p>`;
+        front.innerHTML = `<img src="assets/logo-full.png" alt="The Valley" class="book-cover-logo" /><p>${chapters[0].subtitle}</p>`;
       } else {
         const ch = chapters[i];
         const items = DATA.menuItems.filter((m) => m.category === ch.id);
